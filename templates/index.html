@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Image Authenticity Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="main-container">
+        <div class="left-column">
+            <h1>FACE IMAGE AUTHENTICITY DETECTION</h1>
+            <p class="description">
+                Upload a face image to detect whether it is AI Generated or Real. 
+                Get fast and reliable results with confidence scores powered by deep learning.
+            </p>
+            
+            <form action="/predict" method="POST" enctype="multipart/form-data" id="uploadForm">
+                <button type="submit" class="btn-view-analysis" id="btnAnalyze">
+                    VIEW ANALYSIS
+                </button>
+            </form>
+        </div>
+
+        <!-- RIGHT COLUMN -->
+        <div class="right-column">
+            <div class="upload-card" id="dropZone">
+                <input type="file" name="file" id="fileInput" accept=".jpg,.jpeg,.png" form="uploadForm" required>
+                
+                <div class="upload-content">
+                    <svg class="upload-icon" xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/>
+                        <path d="M12 12v9"/>
+                        <path d="m16 16-4-4-4 4"/>
+                    </svg>
+                    <p class="upload-text">Upload your image<br>(jpg/png)</p>
+                </div>
+                
+                <img id="preview" class="preview-image" src="" alt="Preview" style="display:none;">
+            </div>
+            
+            <p class="confidence-label">Confidence Score:</p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

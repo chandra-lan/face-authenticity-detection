@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="main-container">
+        <!-- LEFT COLUMN -->
+        <div class="left-column">
+            <h1>FACE IMAGE AUTHENTICITY DETECTION</h1>
+            <p class="description">
+                Analysis complete. Below is the classification result of your uploaded face image.
+            </p>
+            
+            <div class="result-info">
+                {% if 'Real' in label %}
+                    <div class="result-badge real">
+                        <span class="badge-text">REAL IMAGE</span>
+                    </div>
+                {% else %}
+                    <div class="result-badge ai">
+                        <span class="badge-text">AI-GENERATED</span>
+                    </div>
+                {% endif %}
+                
+                <a href="/" class="btn-view-analysis" style="margin-top: 30px; display: inline-block; text-decoration: none; text-align: center;">
+                    ANALYZE AGAIN
+                </a>
+            </div>
+        </div>
+
+        <!-- RIGHT COLUMN -->
+        <div class="right-column">
+            <div class="upload-card" style="padding: 0; overflow: hidden;">
+                <img src="{{ url_for('static', filename='uploads/' + filename) }}" alt="Uploaded Image" class="result-image">
+            </div>
+            
+            <div class="confidence-box">
+                <p class="confidence-label">Confidence Score:</p>
+                <p class="confidence-value">{{ confidence_str }}%</p>
+                <div class="confidence-bar">
+                    <div class="confidence-fill" style="width: {{ confidence }}%;"></div>
+                </div>
+                <p class
